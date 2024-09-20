@@ -1,0 +1,74 @@
+/* styles/CardRow.module.css */
+
+/* Styles pour le conteneur du contenu */
+.contentWrapper {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    background: rgb(39, 89, 45);
+    width: calc(100% - 200px);
+    border-radius: 20px;
+    padding: 40px;
+    box-sizing: border-box;
+    margin: 0 100px;
+  }
+  
+  /* Style pour le titre */
+  .title {
+    color: rgb(255, 240, 210);
+    margin-bottom: 20px;
+  }
+  
+  /* Style pour le conteneur des lignes */
+  .rowContainer {
+    display: flex;
+    flex-direction: column;
+    gap: 40px;
+    align-items: center;
+  }
+  
+  /* Style pour le conteneur de texte et carte */
+  .cardTextWrapper {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    gap: 20px;
+    width: 90%;
+    padding: 20px;
+    background: rgb(39, 89, 45);
+    border: 2px solid rgb(255, 240, 210);
+    border-radius: 20px;
+  }
+  
+  /* Style pour le conteneur du texte (alignement conditionnel) */
+  .cardTextWrapperReverse {
+    flex-direction: row-reverse;
+  }
+  
+  /* Style pour le conteneur du texte */
+  .textContainer {
+    flex: 1;
+    padding: 20px;
+    color: rgb(255, 240, 210);
+    border-radius: 20px;
+    background: rgb(39, 89, 45);
+    text-align: right;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+  }
+  
+  /* Style pour le titre du texte */
+  .textTitle {
+    font-size: 1.5em; /* Ajuste la taille de la police si nécessaire */
+    margin-bottom: 10px;
+  }
+  
+  /* Style pour la description du texte */
+  .textDescription {
+    font-size: 1em; /* Ajuste la taille de la police si nécessaire */
+    line-height: 1.5;
+    margin: 0;
+    text-align: justify;
+  }
+  

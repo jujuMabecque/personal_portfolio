@@ -25,3 +25,46 @@ body {
     text-wrap: balance;
   }
 }
+
+
+.header {
+  display: flex;
+  align-items: center;
+  font-family: Arial, sans-serif; /* Change the font family */
+  color: #ca0909; /* Change the text color */
+}
+
+.header img {
+  margin-right: 10px; /* Add some spacing between the image and text */
+}
+
+/* Styles for CardRowContainer */
+.card-row-container {
+  margin-top: 250px;
+}
+
+/* Styles for FormationContainer */
+.formation-container {
+  margin-top: 40px;
+}
+
+/* Styles for ContactContainer */
+.contact-container {
+  margin-top: -100px;
+}
+
+/* Styles for Wrapper */
+.wrapper {
+  position: relative;
+  z-index: 0;
+}
+
+.BackgroundLayer{
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  z-index: -1;
+  overflow: hidden;
+}

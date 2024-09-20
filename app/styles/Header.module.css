@@ -1,0 +1,45 @@
+/* Header.module.css */
+
+.container {
+    position: relative;
+    display: flex;
+    align-items: center; /* Vertically center the items */
+    height: 50vh; /* Make the container span the entire viewport height */
+  }
+  
+  .verticalLine {
+    position: absolute;
+    left: 50%; /* Position the line in the middle horizontally */
+    transform: translateX(-50%); /* Center the line horizontally */
+    width: 2px;
+    height: 100%; /* Make the line span the entire height of the container */
+    background-color: rgb(235, 60, 0);
+  }
+  
+  .textContainer {
+    position: absolute;
+    left: 75%; /* Position the container at 75% of the screen width */
+    transform: translateX(-50%); /* Center the container horizontally */
+    padding: 20px;
+    text-align: justify;
+  }
+  
+  .orangeTitle {
+    color: rgb(235, 60, 0);
+  }
+  
+  .text {
+    color: rgb(39, 89, 45);
+  }
+  
+  .resumeLink {
+    color: rgb(39, 89, 45); /* Orange color */
+    text-decoration: underline;
+    text-decoration-color: rgb(235, 60, 0); /* Green underline */
+    cursor: pointer;
+  }
+  
+  .resumeLink:hover {
+    opacity: 0.8; /* Add a hover effect if you want */
+  }
+  

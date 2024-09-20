@@ -1,0 +1,23 @@
+/* styles/Hey.module.css */
+
+.centeredContainer {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    width: 100%;
+    height: 100vh; /* This makes the container take the full height of the viewport */
+  }
+  
+  .styledText {
+    color: rgb(39, 89, 45);
+    display: flex;
+    align-items: center;
+    font-size: 3rem; /* Adjust the font size of the text here */
+  }
+  
+  .pinkDot {
+    color: rgb(235, 60, 0);
+    margin-left: 5px;
+    font-size: 3rem; /* Adjust the font size of the dot here */
+  }
+  

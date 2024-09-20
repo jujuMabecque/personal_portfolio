@@ -1,0 +1,120 @@
+/* Tache background container */
+.tache-container {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    top: 0;
+    left: 0;
+    overflow: hidden;
+    pointer-events: none;
+    z-index: -1;  /* Positioned below images and videos */
+  }
+  
+  /* Tache image styling */
+  .tache-image {
+    position: absolute;
+    transform: translate(-50%, -50%);
+    opacity: 1;
+  }
+  
+  /* Main content wrapper */
+  .content-wrapper {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    gap: 50px;
+    font-family: Arial, sans-serif;
+    padding: 20px 50px 50px;
+    z-index: 1;
+  }
+  
+  .content-wrapper p {
+    font-size: 1rem;
+    color: rgb(39, 89, 45);
+    line-height: 1.5;
+    text-align: justify;
+    margin: 0;
+    padding: 0;
+  }
+  
+  .content-wrapper h2 {
+    color: rgb(39, 89, 45);
+    text-align: center;
+    border: 3px solid rgb(235, 60, 0);
+    border-radius: 15px;
+    padding: 10px;
+    margin: 0 auto;
+  }
+  
+  .image-paragraph-wrapper {
+    display: flex;
+    align-items: stretch;
+    gap: 20px;
+  }
+  
+  .image-gallery {
+    display: flex;
+    justify-content: center;
+    gap: 60px;
+  }
+  
+  .image-paragraph-wrapper img,
+  .image-paragraph-wrapper video,
+  .image-gallery img {
+    width: 30%;
+    height: auto;
+    max-height: 100%;
+    border-radius: 10px;
+    cursor: pointer;
+    z-index: 2;
+  }
+  
+  .image-right {
+    flex-direction: row-reverse;
+  }
+  
+  /* Green rectangle styling */
+  .green-rect {
+    background-color: rgb(39, 89, 45);
+    padding: 20px;
+    border-radius: 20px;
+    flex: 1;
+    position: relative;
+    z-index: 2;
+  }
+  
+  .green-rect p {
+    color: rgb(255, 240, 210);
+  }
+  
+  .horizontal-line {
+    border: 1px solid rgb(235, 60, 0);
+    width: 80%;
+    align-self: center;
+    margin: 20px 0;
+  }
+  
+  /* Enlarged view styles */
+  .enlarged {
+    position: fixed;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    z-index: 1000;
+    box-shadow: 0px 0px 30px rgba(0, 0, 0, 0.6);
+    cursor: pointer;
+    max-width: 80vw;
+    max-height: 80vh;
+    object-fit: contain;
+  }
+  
+  .backdrop {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    background: rgba(0, 0, 0, 0.5);
+    z-index: 999;
+  }
+  

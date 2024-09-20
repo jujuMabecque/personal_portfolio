@@ -1,0 +1,64 @@
+'use client';
+
+import React, { useEffect, useState } from 'react';
+import Image from 'next/image';
+import '../styles/Background.module.css';  // Import the CSS file
+
+const images = [
+  { src: '/tache1.png', top: 0, left: 95, size: 60, rotation: 0, width: 400, height: 250 },
+  { src: '/tache2.png', top: 27.5, left: 90, size: 50, rotation: 0, width: 400, height: 250 },
+  { src: '/tache1.png', top: 40, left: 45, size: 90, rotation: 15, width: 400, height: 250 },
+  { src: '/tache4.png', top: 52, left: 11, size: 35, rotation: 30, width: 400, height: 250 },
+  { src: '/tache5.png', top: 88, left: 55, size: 40, rotation: 90, width: 400, height: 250 },
+  { src: '/tache6.png', top: 74, left: 94, size: 65, rotation: 0, width: 400, height: 250 },
+  { src: '/tache7.png', top: 24, left: 92, size: 15, rotation: -15, width: 400, height: 250 },
+  { src: '/tache8.png', top: 103, left: -2, size: 35, rotation: 0, width: 400, height: 250 },
+  { src: '/tache9.png', top: 17, left: 0, size: 40, rotation: 15, width: 400, height: 250 },
+];
+
+const Background = () => {
+  const [documentHeight, setDocumentHeight] = useState(null);  // Initialize with null to avoid SSR issues
+
+  useEffect(() => {
+    if (typeof window !== 'undefined') {  // Only run on the client side
+      const handleResize = () => {
+        setDocumentHeight(document.documentElement.scrollHeight);
+      };
+
+      handleResize();  // Initial call to set the document height
+      window.addEventListener('resize', handleResize);
+
+      return () => {
+        window.removeEventListener('resize', handleResize);
+      };
+    }
+  }, []);
+
+  return (
+    <div className="container">
+      {documentHeight && (  // Render only after documentHeight is set
+        <div className="images-container">
+          {images.map((image, index) => (
+            <Image
+              key={index}
+              src={image.src}
+              alt={`Background shape ${index + 1}`}
+              style={{
+                top: `${image.top}%`,
+                left: `${image.left}vw`,
+                width: `${image.size}%`,
+                transform: `translate(-50%, -50%) rotate(${image.rotation}deg)`
+              }}
+              width={image.width}  // Set the width
+              height={image.height}  // Set the height
+              priority={true}  // Ensure images load eagerly
+              className="image-wrapper"
+            />
+          ))}
+        </div>
+      )}
+    </div>
+  );
+};
+
+export default Background;

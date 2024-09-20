@@ -1,0 +1,20 @@
+/* ScrollProgress.module.css */
+
+.progressBarContainer {
+    position: fixed;
+    top: 10%; /* Offset from the top of the page */
+    left: 20px;
+    width: 10px;
+    height: 80%; /* Visually reduced height */
+    background: rgba(0, 0, 0, 0.1);
+    border-radius: 10px; /* Rounded corners */
+    z-index: 999;
+  }
+  
+  .progressBar {
+    width: 100%;
+    background: rgb(39, 89, 45); /* Green color */
+    transition: height 0.1s ease-out;
+    border-radius: 10px; /* Rounded corners */
+  }
+  

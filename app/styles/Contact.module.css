@@ -1,0 +1,65 @@
+/* Contact.module.css */
+
+.overflowHidden {
+    overflow: hidden;
+  }
+  
+  .greenLine {
+    position: relative;
+    width: 100%;
+    height: 2px;
+    background-color: rgb(39, 89, 45); /* Color of the line */
+    margin-top: 50px; /* Adjust spacing from the top */
+    opacity: 0;
+  }
+  
+  .animateLine {
+    animation: fadeInLeft 1s forwards;
+  }
+  
+  @keyframes fadeInLeft {
+    from {
+      opacity: 0;
+      width: 0;
+    }
+    to {
+      opacity: 1;
+      width: 100%;
+    }
+  }
+  
+  .container {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    width: 80%;
+    margin: 50px auto 0;
+    position: relative; /* Added position relative */
+  }
+  
+  .title {
+    margin: -30px 0; /* Added margin between the title and sections */
+    position: absolute; /* Position the title absolutely */
+    top: 0; /* Align the title to the top */
+    left: 50%; /* Center the title horizontally */
+    transform: translateX(-50%); /* Adjust the title position to the center */
+    color: rgb(39, 89, 45); /* Color of the title */
+  }
+  
+  .section {
+    flex: 1;
+    padding: 20px 10px; /* Increased padding */
+    text-align: center;
+    color: rgb(39, 89, 45); /* Color of the text */
+    position: relative; /* Added position relative */
+  }
+  
+  .verticalBar {
+    position: absolute;
+    height: calc(100% - 40px); /* Adjusted height to be shorter */
+    width: 1px;
+    background-color: rgb(39, 89, 45);; /* Color of the vertical bar */
+    right: 0; /* Positioning the vertical bar at the right */
+    top: 20px; /* Aligning the vertical bar 20px from the top */
+  }
+  
