@@ -1,0 +1,32 @@
+/* Container styles */
+.container {
+    position: absolute;
+    width: 100%;
+    height: 100vh; /* Ensure the container covers the full viewport */
+    top: 0;
+    left: 0;
+    overflow: hidden;
+    pointer-events: none;
+    z-index: -1; /* Ensure it stays in the background */
+}
+
+/* ImagesContainer styles */
+.images-container {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    top: 0;
+    left: 0;
+    pointer-events: none;
+    z-index: 1; /* Ensure it is above the background but below other content */
+}
+
+/* ImageWrapper styles */
+.image-wrapper {
+    position: absolute;
+    height: auto;
+    transform: translate(-50%, -50%);
+    opacity: 1; /* Optional: adjust opacity for blending effect */
+}
+
+/* Dynamic styles for individual images (top, left, size, and rotation will be handled inline) */

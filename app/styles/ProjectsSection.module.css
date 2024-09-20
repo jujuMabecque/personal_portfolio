@@ -1,0 +1,54 @@
+/* Container styling */
+.container {
+  position: relative;
+  width: 100%;
+}
+
+/* Styling for the green horizontal line */
+.greenLine {
+  position: absolute;
+  width: 0;
+  max-width: 60%;
+  height: 2px;
+  background-color: rgb(235, 60, 0); /* Color of the line */
+  top: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  opacity: 0;
+  animation: fadeInLeft 1s forwards;
+}
+
+/* Keyframes for the fadeInLeft animation */
+@keyframes fadeInLeft {
+  from {
+    opacity: 0;
+    width: 0;
+  }
+  to {
+    opacity: 1;
+    width: 60%; /* End width for the animation */
+  }
+}
+
+/* Projects container styling */
+.projectsContainer {
+  display: flex;
+  flex-direction: row; /* Ensure the items are laid out in a row */
+  gap: 20px; /* Add some space between the projects */
+  justify-content: center;
+  padding: 20px;
+  overflow-x: auto; /* Add horizontal scrolling if necessary */
+  width: 100%;
+  padding-right: 200px; 
+}
+
+/* Individual project styling */
+.project {
+  min-width: 300px; /* Define the minimum width for each project */
+  flex-shrink: 0; /* Prevent the items from shrinking */
+  box-sizing: border-box; /* Ensure padding is included in width calculations */
+  padding: 10px;
+  background-color: #f0f0f0; /* Example background color */
+  border: 1px solid #ddd; /* Example border */
+  border-radius: 8px; /* Rounded corners */
+}

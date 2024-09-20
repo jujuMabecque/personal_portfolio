@@ -10,23 +10,31 @@ import Contact from "./components/Contact"
 
 export default function Home() {
   return (
-    <div>
-      <Background />
+    <div className="wrapper">
+      <div className="BackgroundLayer">
+        <Background />
+      </div>
+      
       <Hey /> 
       <Header />
       <ScrollProgress />
-      
+
+      <div className="ProjectSectionContainer">
         <ProjectTitle text="Projects" />
         <ProjectsSection />
-      
-      
+      </div>
+
+      <div className="card-row-container">
         <CardRow />
-      
-      
+      </div>
+
+      <div className="formation-container">
         <Formation />
-      
-      
+      </div>
+
+      <div className="contact-container">
         <Contact />
+      </div>
       
       
     </div>

@@ -28,7 +28,7 @@
     padding: 0;
   }
   
-  h2 {
+  .h2 {
     color: rgb(39, 89, 45);
     text-align: center;
     border: 3px solid rgb(235, 60, 0);

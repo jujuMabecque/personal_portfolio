@@ -42,15 +42,6 @@ const Contact = () => {
     );
   };
 
-  useEffect(() => {
-    document.body.classList.add(styles.overflowHidden);
-
-    // Clean up function to remove class
-    return () => {
-      document.body.classList.remove(styles.overflowHidden);
-    };
-  }, []);
-
   return (
     <>
       <div id="green-line" className={styles.greenLine} />

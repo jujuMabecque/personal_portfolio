@@ -5,7 +5,7 @@ import Project1 from './Project1';
 import Project2 from './Project2';
 import Project3 from './Project3';
 import Project4 from './Project4';
-import styles from '../styles/ProjectsSection.module.css';  // Import the new CSS file
+import styles from '../styles/ProjectsSection.module.css';
 
 const ProjectsSection = () => {
   const [showLine, setShowLine] = useState(false);
@@ -28,9 +28,9 @@ const ProjectsSection = () => {
   }, []);
 
   return (
-    <div className="container">
-      {typeof window !== 'undefined' && showLine && <div className="green-line"></div>}
-      <div className="projects-container">
+    <div className={styles.container}>
+      {typeof window !== 'undefined' && showLine && <div className={styles.greenLine}></div>}
+      <div className={styles.projectsContainer}>
         <Project1 />
         <Project2 />
         <Project3 />

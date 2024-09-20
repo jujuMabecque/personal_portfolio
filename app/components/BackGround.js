@@ -2,11 +2,11 @@
 
 import React, { useEffect, useState } from 'react';
 import Image from 'next/image';
-import '../styles/Background.module.css';  // Import the CSS file
+import styles from '../styles/Background.module.css';  // Import the CSS file
 
 const images = [
   { src: '/tache1.png', top: 0, left: 95, size: 60, rotation: 0, width: 400, height: 250 },
-  { src: '/tache2.png', top: 27.5, left: 90, size: 50, rotation: 0, width: 400, height: 250 },
+  { src: '/tache2.png', top: 27.5, left: 90, size: 500, rotation: 0, width: 400, height: 250 },
   { src: '/tache1.png', top: 40, left: 45, size: 90, rotation: 15, width: 400, height: 250 },
   { src: '/tache4.png', top: 52, left: 11, size: 35, rotation: 30, width: 400, height: 250 },
   { src: '/tache5.png', top: 88, left: 55, size: 40, rotation: 90, width: 400, height: 250 },
@@ -35,9 +35,9 @@ const Background = () => {
   }, []);
 
   return (
-    <div className="container">
+    <div className={styles.container}>
       {documentHeight && (  // Render only after documentHeight is set
-        <div className="images-container">
+        <div className={styles.imagesContainer}>
           {images.map((image, index) => (
             <Image
               key={index}
@@ -45,14 +45,14 @@ const Background = () => {
               alt={`Background shape ${index + 1}`}
               style={{
                 top: `${image.top}%`,
-                left: `${image.left}vw`,
+                left: `${image.left}%`,
                 width: `${image.size}%`,
                 transform: `translate(-50%, -50%) rotate(${image.rotation}deg)`
               }}
               width={image.width}  // Set the width
               height={image.height}  // Set the height
-              priority={true}  // Ensure images load eagerly
-              className="image-wrapper"
+              priority={true}  // Ensure images load eagerly    
+              className={styles.imageWrapper}
             />
           ))}
         </div>
