@@ -16,6 +16,7 @@ export default function Home() {
       </div>
       
       <Hey /> 
+      
       <Header />
       <ScrollProgress />
 

@@ -7,6 +7,7 @@ import styles from '../styles/PopupContentProject1.module.css'; // Import CSS st
 const PopupContentProject1 = () => {
   const [documentHeight, setDocumentHeight] = useState(0);
 
+
   useEffect(() => {
     if (typeof window !== 'undefined') {
       const handleResize = () => {
@@ -23,33 +24,32 @@ const PopupContentProject1 = () => {
   }, []);
 
   const tacheImages = [
-    { src: '/tache5.png', top: -10, left: 75, size: 65, rotation: 30 },
-    { src: '/tache4.png', top: 108, left: 10, size: 60, rotation: 100 },
+    { src: '/tache5.png', top: -5, left: 85, size: 45, rotation: 30, width: 1000, height: 1000 },
+    { src: '/tache4.png', top: 108, left: 10, size: 60, rotation: 100, width: 1000, height: 1000 },
   ];
 
   return (
-    <div className="content-wrapper">
-      <div className="tache-container">
+    <div className={styles.contentWrapper}>
+      <div className={styles.tacheContainer}>
         {documentHeight > 0 && tacheImages.map((image, index) => (
           <Image
             key={index}
             src={image.src}
             alt={`Tache ${index + 1}`}
+            className={styles.tacheImage}
             style={{
-              position: 'absolute',
               top: `${image.top}%`,
               left: `${image.left}vw`,
               width: `${image.size}%`,
-              transform: `translate(-50%, -50%) rotate(${image.rotation}deg)`,
-              opacity: 1,
+              transform: `translate(-50%, -50%) rotate(${image.rotation}deg)`
             }}
-            layout="fill"
+            width={image.width}
+            height={image.height}
           />
         ))}
       </div>
-
-      <h2>FitRide</h2>
-      <p className="full-width-paragraph">
+      <h2 className={styles.title}>FitRide</h2>
+      <p className={styles.fullWidthParagraph}>
         FitRide was developed as part of a collaborative project between a team of five students
         and a leading French sports equipment retailer. The project&rsquo;s main objective was to
         design an innovative solution for detecting improper posture while riding a bike.
@@ -59,17 +59,17 @@ const PopupContentProject1 = () => {
         injuries and enhancing overall riding efficiency.
       </p>
 
-      <hr className="horizontal-line" />
+      <hr className={styles.horizontalLine} />
 
-      <div className="image-paragraph-wrapper">
+      <div className={styles.imageParagraphWrapper}>
         <Image
           src="/mediapipeLogo.png"
           alt="FitRide Image"
-          className="fitride-image"
-          width={550} // Define width
-          height={300} // Define height
+          className={styles.fitrideImage}
+          width={550}
+          height={300}
         />
-        <div className="green-rect">
+        <div className={styles.greenRect}>
           <p>
             To achieve high-fidelity pose detection, we leveraged MediaPipe, an open-source
             framework developed by Google that specializes in real-time computer vision.
@@ -82,13 +82,13 @@ const PopupContentProject1 = () => {
         </div>
       </div>
 
-      <hr className="horizontal-line" />
+      <hr className={styles.horizontalLine} />
 
-      <div className="image-paragraph-wrapper image-right">
+      <div className={`${styles.imageParagraphWrapper} ${styles.imageRight}`}>
         <Image
           src="/MediaPipe-pose-BlazePose-Topology.png"
           alt="MediaPipe Pose Image"
-          className="mediapipe-image"
+          className={styles.mediapipeImage}
           width={500}
           height={300}
         />
@@ -103,6 +103,8 @@ const PopupContentProject1 = () => {
           ensured that the feedback provided to the user was both precise and practical.
         </p>
       </div>
+
+      
     </div>
   );
 };

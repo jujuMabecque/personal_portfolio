@@ -79,8 +79,14 @@ const PopupContentProject3 = () => {
 
       <h2>Unreal Engine projects</h2>
 
-      <p>
-        This portfolio showcases two projects developed using Unreal Engine 5...
+      <p className={styles.intro}>
+        This portfolio showcases two projects developed using Unreal Engine 5, 
+        created as part of my learning journey with the engine. The first project 
+        is a simple brick breaker game, designed to get familiar with the basics 
+        of Unreal Engine and its development environment. The second project is a 
+        more ambitious effort, a simplified real-time strategy (RTS) game that includes 
+        multiplayer features. In this game, two players can compete against each other, 
+        managing resources, forming units, and engaging in strategic battles.
       </p>
 
       <hr className="horizontal-line" />
@@ -93,7 +99,11 @@ const PopupContentProject3 = () => {
             onClick={() => handleMediaClick(0, 'video')}
           />
           <p>
-            The brick breaker game was one of my initial steps into Unreal Engine 5...
+            The brick breaker game was one of my initial steps into Unreal Engine 5, focusing on building 
+            a straightforward but functional game. Players control a paddle to bounce a ball and 
+            break bricks, which trigger a destruction effect when hit. This project was primarily 
+            about learning how to implement physics and visual effects within the engine, with the 
+            destruction system providing a satisfying visual payoff each time a brick is broken.
           </p>
         </div>
       </div>
@@ -106,8 +116,13 @@ const PopupContentProject3 = () => {
           ref={(el) => (videoRefs.current[1] = el)}
           onClick={() => handleMediaClick(1, 'video')}
         />
-        <p>
-          The second project is a simplified real-time strategy (RTS) game...
+         <p>
+          The second project is a simplified real-time strategy (RTS) game designed 
+          for multiplayer gameplay. In this game, two players: one hosting and the other joining as a 
+          client, compete against each other by managing resources, forming armies, and strategically 
+          battling to destroy the opponent&rsquo;s base. You can see here the implementation of the selection 
+          and movement system, where players can draw a rectangle over the battlefield to select 
+          multiple units at once, enabling efficient control and precise maneuvers during gameplay.
         </p>
       </div>
 
@@ -119,8 +134,11 @@ const PopupContentProject3 = () => {
           ref={(el) => (videoRefs.current[2] = el)}
           onClick={() => handleMediaClick(2, 'video')}
         />
-        <p>
-          In this RTS project, melee combat can be initiated automatically...
+         <p>
+          In this RTS project, melee combat can be initiated automatically when two units come within 
+          close range of each other. The video shows how the units engage in combat based on proximity, 
+          reflecting a straightforward implementation of AI behavior that makes fights feel more 
+          dynamic and reactive.
         </p>
       </div>
 
@@ -135,7 +153,11 @@ const PopupContentProject3 = () => {
           height={400}
         />
         <p>
-          Ranged units add variety to the combat, enabling players to engage enemies...
+          Ranged units add variety to the combat, enabling players to engage enemies from a distance. 
+          The image here shows a ranged unit in action, attacking an enemy unit. Additionally, 
+          the game features a minimap, which gives players a real-time overview of unit positions 
+          on the battlefield. This minimap was a crucial addition, helping players keep track of 
+          their forces and plan their strategies effectively.
         </p>
       </div>
 
@@ -150,8 +172,12 @@ const PopupContentProject3 = () => {
           height={400}
         />
         <div className="green-rect">
-          <p>
-            Resource management is another key aspect of the RTS game...
+        <p>
+            Resource management is another key aspect of the RTS game. Players must gather resources 
+            to support their military efforts. The final image illustrates how harvest 
+            units bring resources back to the base, which can then be used to build new units or 
+            upgrade existing ones. This system added a layer of strategy to the game, requiring 
+            careful planning and resource allocation to succeed in battles.
           </p>
         </div>
       </div>

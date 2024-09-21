@@ -81,11 +81,24 @@ const PopupContentProject4 = () => {
 
       <h2>Game Engine Project</h2>
 
-      <p>This project is a 3D game engine built entirely from scratch...</p>
+      <p>
+        This project is a 3D game engine built entirely from scratch in C++ using DirectX 11. Still a work in progress,
+        the engine already supports the fundamental functionalities required to create a 3D environment, including
+        buffer management, shaders, lighting, textures, material and mesh handling. This project not only showcases my
+        proficiency in C++ but also demonstrates my ability to work on complex, low-level systems that are essential for
+        game development. Developing this engine has been an excellent way to deepen my understanding of the intricacies
+        involved in creating 3D graphics and real-time rendering.
+      </p>
 
       <hr className="horizontal-line" />
 
-      <p>The engine’s capabilities are well illustrated through...</p>
+      <p>
+        The engine&rsquo;s capabilities are well illustrated through a series of images depicting a desert scene. This scene
+        is a showcase of how the engine handles textures, materials, and 3D mesh creation. The engine allows for
+        importing .obj files, enabling the addition of various objects to the scene easily. The images also highlight
+        the engine&rsquo;s lighting management, showing how different light sources interact with the environment and objects,
+        giving depth to the scene.
+      </p>
 
       <div className="rectangle-background">
         <div className="image-gallery">
@@ -118,7 +131,90 @@ const PopupContentProject4 = () => {
 
       <hr className="horizontal-line" />
 
-      {/* The rest of the JSX code remains unchanged */}
+      <div className="image-paragraph-wrapper image-right">
+        <video
+          src="/Demo GameEngine Earth.mp4"
+          ref={(el) => (videoRefs.current[0] = el)} // Assign the first video reference
+          onClick={() => handleMediaClick(3, 'video')}
+        />
+        <p>
+          Another key feature of the engine is its ability to handle complex textures and lighting effects, as
+          demonstrated in a video of a rotating 3D Earth. The engine renders not only the Earth&rsquo;s surface but also adds
+          layers of clouds that rotate independently, creating a dynamic and realistic atmosphere. The sunlight is
+          accurately simulated, reflecting off the oceans due to the normal mapping on the Earth&rsquo;s surface. When the
+          Earth rotates into darkness, the night texture becomes visible, displaying illuminated cities, which adds to
+          the realism of the scene.
+        </p>
+      </div>
+
+      <hr className="horizontal-line" />
+
+      {/* Video 2 - Left Aligned */}
+      <div className="image-paragraph-wrapper">
+        <video
+          src="/demoGameEngineSpaceGame.mp4"
+          ref={(el) => (videoRefs.current[1] = el)} // Assign the second video reference
+          onClick={() => handleMediaClick(4, 'video')}
+        />
+        <div className="rectangle-background">
+          <p className="last-paragraph">
+            To further test and demonstrate the engine&rsquo;s capabilities, a short game was developed where the player pilots
+            a spaceship through an asteroid field. The game features responsive camera mechanics that adjust the camera&rsquo;s
+            distance based on the spaceship&rsquo;s speed, creating a smooth and dynamic visual experience. Combined with the
+            spaceship&rsquo;s rotational movement when turning, the gameplay feels fluid and immersive, showing the engine&rsquo;s
+            potential for creating engaging and responsive game environments.
+          </p>
+        </div>
+      </div>
+
+      {/* Enlarged Media Display */}
+      {enlargedIndex !== null && (
+        <>
+          <div className="backdrop" onClick={handleBackdropClick} />
+          {enlargedIndex <= 4 ? (
+            <>
+              {enlargedIndex <= 2 ? (
+                <Image
+                  src={
+                    enlargedIndex === 0
+                      ? '/engineDesertScene.png'
+                      : enlargedIndex === 1
+                      ? '/engineDesertScene2.png'
+                      : '/engineDesertScene3.png'
+                  }
+                  alt="Zoomed Scene"
+                  className="enlarged"
+                  onClick={() => setEnlargedIndex(null)}
+                  layout="intrinsic"
+                  width={800} // Adjust as needed
+                  height={600} // Adjust as needed
+                />
+              ) : (
+                <>
+                  <video
+                    src={enlargedIndex === 3 ? '/Demo GameEngine Earth.mp4' : '/demoGameEngineSpaceGame.mp4'}
+                    ref={(el) => (videoRefs.current[enlargedIndex - 3] = el)}
+                    className="enlarged"
+                    onClick={() => handleMediaClick(enlargedIndex, 'video')}
+                    paused={!isPlaying}
+                  />
+                  {!isPlaying && (
+                    <Image
+                      src="/pause.png"
+                      alt="Pause"
+                      className="pause-icon"
+                      onClick={() => handleMediaClick(enlargedIndex, 'video')}
+                      layout="intrinsic"
+                      width={50} // Example width
+                      height={50} // Example height
+                    />
+                  )}
+                </>
+              )}
+            </>
+          ) : null}
+        </>
+      )}
     </div>
   );
 };
