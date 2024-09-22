@@ -165,26 +165,14 @@ const PopupContentProject3 = () => {
         <>
           <div className={styles.backdrop} onClick={handleBackdropClick} />
           {enlargedIndex < videos.length ? (
-            <>
-              <video
-                src={videos[enlargedIndex]}
-                ref={(el) => (videoRefs.current[enlargedIndex] = el)}
-                className={styles.enlarged}
-                onClick={() => handleMediaClick(enlargedIndex, 'video')}
-                paused={!isPlaying}
-              />
-              {!isPlaying && (
-                <Image
-                  src="/pause.png"
-                  alt="Pause"
-                  className={styles.pauseIcon}
-                  onClick={() => handleMediaClick(enlargedIndex, 'video')}
-                  layout="intrinsic"
-                  width={100}
-                  height={100}
-                />
-              )}
-            </>
+            <video
+              src={videos[enlargedIndex]}
+              ref={(el) => (videoRefs.current[enlargedIndex] = el)}
+              className={styles.enlarged}
+              onClick={() => handleMediaClick(enlargedIndex, 'video')}
+              autoPlay={isPlaying}  // Control video playback automatically
+              controls={!isPlaying} // Show controls when video is paused
+            />
           ) : (
             <Image
               src={images[enlargedIndex - videos.length]}

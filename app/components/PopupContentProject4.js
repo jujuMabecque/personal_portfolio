@@ -192,29 +192,24 @@ const PopupContentProject4 = () => {
               ) : (
                 <>
                   <video
-                    src={enlargedIndex === 3 ? '/Demo GameEngine Earth.mp4' : '/demoGameEngineSpaceGame.mp4'}
+                    src={
+                      enlargedIndex === 3
+                        ? '/Demo GameEngine Earth.mp4'
+                        : '/demoGameEngineSpaceGame.mp4'
+                    }
                     ref={(el) => (videoRefs.current[enlargedIndex - 3] = el)}
                     className={styles.enlarged}
                     onClick={() => handleMediaClick(enlargedIndex, 'video')}
-                    paused={!isPlaying}
+                    autoPlay={isPlaying}  // Automatically play when enlarged
+                    controls={!isPlaying} // Show controls if video is paused
                   />
-                  {!isPlaying && (
-                    <Image
-                      src="/pause.png"
-                      alt="Pause"
-                      className={styles.pauseIcon}
-                      onClick={() => handleMediaClick(enlargedIndex, 'video')}
-                      layout="intrinsic"
-                      width={100} // Example width
-                      height={100} // Example height
-                    />
-                  )}
                 </>
               )}
             </>
           ) : null}
         </>
       )}
+
     </div>
   );
 };
