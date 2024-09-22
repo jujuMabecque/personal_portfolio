@@ -1,3 +1,5 @@
+'use client';
+
 import React from 'react';
 import Reveal from './Reveal';
 import styles from '../styles/Header.module.css'; // Import the CSS module

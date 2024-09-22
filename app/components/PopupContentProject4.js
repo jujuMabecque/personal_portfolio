@@ -8,7 +8,7 @@ const PopupContentProject4 = () => {
   const videoRefs = useRef([]);
   const [documentHeight, setDocumentHeight] = useState(0);
   const [enlargedIndex, setEnlargedIndex] = useState(null);
-  const [isPlaying, setIsPlaying] = useState(false);
+  const [isPlaying] = useState(false);
 
   useEffect(() => {
     const handleResize = () => {
@@ -28,28 +28,18 @@ const PopupContentProject4 = () => {
       if (type === 'video') {
         const video = videoRefs.current[index - 3];
         if (video) {
-          if (video.paused) {
-            video.play();
-            setIsPlaying(true);
-          } else {
-            video.pause();
-            setIsPlaying(false);
-          }
+         
         }
       } else {
         setEnlargedIndex(null);
       }
     } else {
       setEnlargedIndex(index);
-      if (type === 'video') {
-        setIsPlaying(false);
-      }
     }
   };
 
   const handleBackdropClick = () => {
     setEnlargedIndex(null);
-    setIsPlaying(false);
   };
 
   const tacheImages = [
