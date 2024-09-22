@@ -53,28 +53,28 @@ const PopupContentProject4 = () => {
   };
 
   const tacheImages = [
-    { src: '/tache1.png', top: -1, left: -1, size: 50, rotation: 0, width: 150, height: 150 },
-    { src: '/tache2.png', top: 65, left: 85, size: 60, rotation: 20, width: 150, height: 150 },
-    { src: '/tache7.png', top: 72, left: -1, size: 30, rotation: 80, width: 150, height: 150 },
+    { src: '/tache1.png', top: -1, left: -1, size: 50, rotation: 0, width: 1000, height: 1000 },
+    { src: '/tache2.png', top: 65, left: 85, size: 60, rotation: 20, width: 1000, height: 1000 },
+    { src: '/tache7.png', top: 72, left: -1, size: 30, rotation: 80, width: 1000, height: 1000 },
   ];
 
   return (
-    <div className={`content-wrapper ${enlargedIndex !== null ? 'enlarged' : ''}`}>
-      <div className="tache-container">
+    <div className={`${styles.contentWrapper} ${enlargedIndex !== null ? 'enlarged' : ''}`}>
+      <div className={styles.tacheContainer}>
         {documentHeight > 0 && tacheImages.map((image, index) => (
           <Image
             key={index}
             src={image.src}
             alt={`Tache ${index + 1}`}
-            className="tache-image"
+            className={styles.tacheImage}
             style={{
-              '--top': `${image.top}%`,
-              '--left': `${image.left}vw`,
-              '--size': `${image.size}%`,
-              '--rotation': `${image.rotation}deg`
+              top: `${image.top}%`,
+              left: `${image.left}vw`,
+              width: `${image.size}%`,
+              transform: `translate(-50%, -50%) rotate(${image.rotation}deg)`,
             }}
-            width={150}
-            height={150}
+            width={image.width}
+            height={image.height}
           />
         ))}
       </div>
@@ -90,7 +90,7 @@ const PopupContentProject4 = () => {
         involved in creating 3D graphics and real-time rendering.
       </p>
 
-      <hr className="horizontal-line" />
+      <hr className={styles.horizontalLine} />
 
       <p>
         The engine&rsquo;s capabilities are well illustrated through a series of images depicting a desert scene. This scene
@@ -100,8 +100,8 @@ const PopupContentProject4 = () => {
         giving depth to the scene.
       </p>
 
-      <div className="rectangle-background">
-        <div className="image-gallery">
+      <div className={styles.greenRect}>
+        <div className={styles.imageGallery}>
           <Image
             src="/engineDesertScene.png"
             alt="Desert Scene"
@@ -129,9 +129,9 @@ const PopupContentProject4 = () => {
         </div>
       </div>
 
-      <hr className="horizontal-line" />
+      <hr className={styles.horizontalLine} />
 
-      <div className="image-paragraph-wrapper image-right">
+      <div className={`${styles.imageParagraphWrapper} ${styles.imageRight}`}>
         <video
           src="/Demo GameEngine Earth.mp4"
           ref={(el) => (videoRefs.current[0] = el)} // Assign the first video reference
@@ -147,17 +147,17 @@ const PopupContentProject4 = () => {
         </p>
       </div>
 
-      <hr className="horizontal-line" />
+      <hr className={styles.horizontalLine}/>
 
       {/* Video 2 - Left Aligned */}
-      <div className="image-paragraph-wrapper">
+      <div className={styles.imageParagraphWrapper}>
         <video
           src="/demoGameEngineSpaceGame.mp4"
           ref={(el) => (videoRefs.current[1] = el)} // Assign the second video reference
           onClick={() => handleMediaClick(4, 'video')}
         />
-        <div className="rectangle-background">
-          <p className="last-paragraph">
+        <div className={styles.greenRect}>
+          <p>
             To further test and demonstrate the engine&rsquo;s capabilities, a short game was developed where the player pilots
             a spaceship through an asteroid field. The game features responsive camera mechanics that adjust the camera&rsquo;s
             distance based on the spaceship&rsquo;s speed, creating a smooth and dynamic visual experience. Combined with the
@@ -170,7 +170,7 @@ const PopupContentProject4 = () => {
       {/* Enlarged Media Display */}
       {enlargedIndex !== null && (
         <>
-          <div className="backdrop" onClick={handleBackdropClick} />
+          <div className={styles.backdrop} onClick={handleBackdropClick} />
           {enlargedIndex <= 4 ? (
             <>
               {enlargedIndex <= 2 ? (
@@ -183,7 +183,7 @@ const PopupContentProject4 = () => {
                       : '/engineDesertScene3.png'
                   }
                   alt="Zoomed Scene"
-                  className="enlarged"
+                  className={styles.enlarged}
                   onClick={() => setEnlargedIndex(null)}
                   layout="intrinsic"
                   width={800} // Adjust as needed
@@ -194,7 +194,7 @@ const PopupContentProject4 = () => {
                   <video
                     src={enlargedIndex === 3 ? '/Demo GameEngine Earth.mp4' : '/demoGameEngineSpaceGame.mp4'}
                     ref={(el) => (videoRefs.current[enlargedIndex - 3] = el)}
-                    className="enlarged"
+                    className={styles.enlarged}
                     onClick={() => handleMediaClick(enlargedIndex, 'video')}
                     paused={!isPlaying}
                   />
@@ -202,11 +202,11 @@ const PopupContentProject4 = () => {
                     <Image
                       src="/pause.png"
                       alt="Pause"
-                      className="pause-icon"
+                      className={styles.pauseIcon}
                       onClick={() => handleMediaClick(enlargedIndex, 'video')}
                       layout="intrinsic"
-                      width={50} // Example width
-                      height={50} // Example height
+                      width={100} // Example width
+                      height={100} // Example height
                     />
                   )}
                 </>

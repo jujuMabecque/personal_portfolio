@@ -27,9 +27,11 @@ export default function RootLayout({
     <html lang="en">
       <body
         className={`${geistSans.variable} ${geistMono.variable} antialiased`}
+        style={{ fontFamily: '"Times New Roman", Times, serif' }}
       >
         {children}
       </body>
     </html>
   );
 }
+

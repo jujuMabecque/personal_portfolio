@@ -91,6 +91,7 @@ const PopupContentProject2 = () => {
         <Image
           src="/WonderfoodMainMenu.jpg"
           alt="Main Menu"
+          className={styles.mainMenuImage}
           onClick={() => handleImageClick(1)}
           layout="intrinsic"
           width={600}

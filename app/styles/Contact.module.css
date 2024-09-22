@@ -10,6 +10,7 @@
     height: 2px;
     background-color: rgb(39, 89, 45); /* Color of the line */
     margin-top: 50px; /* Adjust spacing from the top */
+    margin-bottom: -30px;
     opacity: 0;
   }
   

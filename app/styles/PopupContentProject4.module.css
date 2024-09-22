@@ -1,28 +1,23 @@
 /* Container for background taches */
-.tache-container {
-    position: absolute;
-    width: 100%;
-    height: 100%;
-    top: 0;
-    left: 0;
-    overflow: hidden;
-    pointer-events: none;
-    z-index: -1; /* Positioned below images and videos */
+.tacheContainer {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  top: 0;
+  left: 0;
+  overflow: hidden;
+  pointer-events: none;
+  z-index: -1; /* Positioned below images and videos */
   }
   
-  /* Style for the tache images */
-  .tache-image {
+  .tacheImage {
     position: absolute;
-    top: var(--top);
-    left: var(--left);
-    width: var(--size);
-    height: auto;
-    transform: translate(-50%, -50%) rotate(var(--rotation));
+    transform: translate(-50%, -50%);
     opacity: 1;
   }
   
   /* Content wrapper */
-  .content-wrapper {
+  .contentWrapper {
     position: relative;
     display: flex;
     flex-direction: column;
@@ -32,7 +27,7 @@
     z-index: 1;
   }
   
-  .content-wrapper p {
+  .contentWrapper p {
     font-size: 1rem;
     color: rgb(39, 89, 45);
     line-height: 1.5;
@@ -40,7 +35,7 @@
     margin: 0;
   }
   
-  .content-wrapper h2 {
+  .contentWrapper h2 {
     color: rgb(39, 89, 45);
     text-align: center;
     border: 3px solid rgb(235, 60, 0);
@@ -50,21 +45,21 @@
     display: inline-block;
   }
   
-  .image-paragraph-wrapper {
+  .imageParagraphWrapper {
     display: flex;
     align-items: stretch;
     gap: 20px;
   }
   
-  .image-gallery {
+  .imageGallery {
     display: flex;
     justify-content: center;
     gap: 60px;
   }
   
-  .image-paragraph-wrapper img,
-  .image-paragraph-wrapper video,
-  .image-gallery img {
+  .imageParagraphWrapper img,
+  .imageParagraphWrapper video,
+  .imageGallery img {
     width: 30%;
     height: auto;
     max-height: 100%;
@@ -73,30 +68,28 @@
     z-index: 2;
   }
   
-  .image-right {
+  .imageRight {
     flex-direction: row-reverse;
   }
   
-  .horizontal-line {
+  .horizontalLine {
     border: 1px solid rgb(235, 60, 0);
     width: 80%;
     margin: 20px 0;
     align-self: center;
   }
   
-  .rectangle-background {
+  .greenRect {
     background-color: rgb(39, 89, 45);
     padding: 20px;
-    border-radius: 10px;
-    color: #fff;
-    margin: 0 auto;
-    max-width: 100%;
-    box-sizing: border-box;
-    position: relative;
-    z-index: 1;
+    border-radius: 20px;
+    display: flex;
+    align-items: stretch;
+    gap: 20px;
+    z-index: 2;
   }
   
-  .rectangle-background .last-paragraph {
+  .greenRect p {
     color: rgb(255, 240, 210);
   }
   
@@ -113,7 +106,7 @@
     object-fit: contain;
   }
   
-  .pause-icon {
+  .pauseIcon {
     position: fixed;
     top: 50%;
     left: 50%;

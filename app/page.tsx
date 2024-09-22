@@ -16,8 +16,11 @@ export default function Home() {
       </div>
       
       <Hey /> 
-      
+      <div className="HeaderContainer">
       <Header />
+      </div>
+      
+      
       <ScrollProgress />
 
       <div className="ProjectSectionContainer">

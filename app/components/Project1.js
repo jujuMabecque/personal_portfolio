@@ -3,7 +3,7 @@
 import React, { useState, useEffect } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import PopupContentProject1 from './PopupContentProject1';
-import styles from '../styles/Project1.module.css';
+import styles from '../styles/Project.module.css';
 
 const CloseIcon = () => (
   <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="rgb(39,89,45)" className="w-6 h-6">
@@ -13,9 +13,9 @@ const CloseIcon = () => (
 );
 
 const Popup = ({ onClose }) => (
-  <div className={styles.PopupBackdrop} onClick={onClose}>
+  <div className={styles.popupBackdrop} onClick={onClose}>
     <motion.div
-      className={styles.PopupContainer}
+      className={styles.popupContainer}
       onClick={(e) => e.stopPropagation()}
       initial={{ opacity: 0, scale: 0.5 }}
       animate={{ opacity: 1, scale: 1 }}
@@ -23,7 +23,7 @@ const Popup = ({ onClose }) => (
       transition={{ duration: 0.3 }}
     >
       <PopupContentProject1 />
-      <button className={styles.CloseButton} onClick={onClose}>
+      <button className={styles.closeButton} onClick={onClose}>
         <CloseIcon />
       </button>
     </motion.div>
@@ -55,13 +55,13 @@ const Project1 = () => {
   return (
     <>
       <motion.div
-        className={styles.CardContainer}
+        className={styles.cardContainer}
         whileHover={{ scale: 1.05 }}
         onMouseEnter={(e) => {
-          const imageElement = e.currentTarget.querySelector(`.${styles.ProjectImage}`);
-          const overlayElement = e.currentTarget.querySelector(`.${styles.Overlay}`);
-          const gradientElement = e.currentTarget.querySelector(`.${styles.GradientOverlay}`);
-          const contentElement = e.currentTarget.querySelector(`.${styles.CardContent}`);
+          const imageElement = e.currentTarget.querySelector(`.${styles.projectImage}`);
+          const overlayElement = e.currentTarget.querySelector(`.${styles.overlay}`);
+          const gradientElement = e.currentTarget.querySelector(`.${styles.gradientOverlay}`);
+          const contentElement = e.currentTarget.querySelector(`.${styles.cardContent}`);
 
           if (imageElement && overlayElement && gradientElement && contentElement) {
             imageElement.style.transform = 'rotateY(0deg)';
@@ -74,10 +74,10 @@ const Project1 = () => {
           }
         }}
         onMouseLeave={(e) => {
-          const imageElement = e.currentTarget.querySelector(`.${styles.ProjectImage}`);
-          const overlayElement = e.currentTarget.querySelector(`.${styles.Overlay}`);
-          const gradientElement = e.currentTarget.querySelector(`.${styles.GradientOverlay}`);
-          const contentElement = e.currentTarget.querySelector(`.${styles.CardContent}`);
+          const imageElement = e.currentTarget.querySelector(`.${styles.projectImage}`);
+          const overlayElement = e.currentTarget.querySelector(`.${styles.overlay}`);
+          const gradientElement = e.currentTarget.querySelector(`.${styles.gradientOverlay}`);
+          const contentElement = e.currentTarget.querySelector(`.${styles.cardContent}`);
 
           if (imageElement && overlayElement && gradientElement && contentElement) {
             imageElement.style.transform = 'rotateY(65deg)';
@@ -91,21 +91,26 @@ const Project1 = () => {
         }}
       >
         <img
-          className={styles.ProjectImage}
+          className={styles.projectImage}
           src="/fitRideLogo2.png"
-          alt="Fitride Project"
+          alt="FitRide"
         />
-        <div className={styles.Overlay} />
-        <div className={styles.GradientOverlay} />
-        <div className={styles.CardContent}>
-          <h3 className={styles.CardTitle}>FitRide</h3>
-          <p className={styles.CardDescription}>
-            A partnership project with the French leader of sports equipment provider for a pose detection solution.
+        <div className={styles.overlay} />
+        <div className={styles.gradientOverlay} />
+        <div className={styles.cardContent}>
+          <h3 className={styles.cardTitle}>FitRide</h3>
+          <p className={styles.cardDescription}>
+          A partnership project with the French leader of sports equipment provider for a pose detection solution.
           </p>
-          <button className={styles.CardButton} onClick={handleOpenPopup}>Learn More</button>
+          <button className={styles.cardButton} onClick={handleOpenPopup}>
+            See More
+          </button>
         </div>
       </motion.div>
-      <AnimatePresence>{isPopupOpen && <Popup onClose={handleClosePopup} />}</AnimatePresence>
+
+      <AnimatePresence>
+        {isPopupOpen && <Popup onClose={handleClosePopup} />}
+      </AnimatePresence>
     </>
   );
 };
