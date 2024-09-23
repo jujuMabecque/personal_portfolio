@@ -20,25 +20,42 @@ const Background = () => {
   const [documentHeight, setDocumentHeight] = useState(null);  // Initialize with null to avoid SSR issues
 
   useEffect(() => {
-    if (typeof window !== 'undefined') {  // Only run on the client side
-      const handleResize = () => {
-        // Add a small buffer to ensure we capture the entire page
+    const calculateHeight = () => {
+      if (typeof window !== 'undefined') {
         const fullHeight = Math.max(
-          document.documentElement.scrollHeight,
           document.body.scrollHeight,
+          document.documentElement.scrollHeight,
+          document.body.offsetHeight,
           document.documentElement.offsetHeight,
-          document.body.offsetHeight
+          document.documentElement.clientHeight,
+          window.innerHeight
         );
-        setDocumentHeight(fullHeight + 400);  // Adding 100px buffer
-      };
+        setDocumentHeight(fullHeight);
+      }
+    };
 
-      handleResize();  // Initial call to set the document height
-      window.addEventListener('resize', handleResize);
+    const handleResize = () => {
+      // Delay the resize calculation to ensure the page has fully adjusted
+      setTimeout(calculateHeight, 100);
+    };
 
-      return () => {
-        window.removeEventListener('resize', handleResize);
-      };
-    }
+    calculateHeight();  // Set the height on component load
+    window.addEventListener('resize', handleResize);  // Recalculate on window resize
+
+    // Recalculate after all elements are fully loaded
+    window.addEventListener('load', calculateHeight);
+
+    // Observe changes in DOM to catch late dynamic content that changes the page height
+    const observer = new MutationObserver(() => {
+      handleResize();  // Adjust the height when the DOM changes
+    });
+    observer.observe(document.body, { childList: true, subtree: true });
+
+    return () => {
+      window.removeEventListener('resize', handleResize);
+      window.removeEventListener('load', calculateHeight);
+      observer.disconnect();  // Cleanup observer
+    };
   }, []);
 
   return (

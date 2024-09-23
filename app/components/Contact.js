@@ -52,7 +52,7 @@ const Contact = () => {
           <div className={styles.verticalBar} />
         </div>
         <div className={styles.section}>
-          <p>Email: julien.mabecque@hotmail.com</p>
+        <p>Email: <a href="mailto:julien.mabecque@hotmail.com">julien.mabecque@hotmail.com</a></p>
           <div className={styles.verticalBar} />
         </div>
         <div className={styles.section}>
