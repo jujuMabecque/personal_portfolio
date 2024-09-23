@@ -23,12 +23,13 @@ const PopupContentProject3 = () => {
     };
   }, []);
 
-  const handleMediaClick = (index, type) => {
+  /*const handleMediaClick = (index, type) => {
     if (type === 'video') {
       if (enlargedIndex === index) {
         const video = videoRefs.current[index];
         if (video) {
-          
+          video.paused ? video.play() : video.pause();
+          // No need to use setIsPlaying here anymore
         }
       } else {
         setEnlargedIndex(index);  // Only handle enlargement
@@ -36,6 +37,9 @@ const PopupContentProject3 = () => {
     } else {
       setEnlargedIndex(enlargedIndex === index ? null : index);
     }
+  };*/
+  const handleMediaClick = (index) => {
+   setEnlargedIndex(enlargedIndex === index ? null : index);
   };
 
   const handleBackdropClick = () => {
