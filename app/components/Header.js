@@ -23,8 +23,8 @@ const Header = () => (
           </Reveal>
           <a 
             className={styles.resumeLink} 
-            href="/resumeJulienMabecque.pdf" 
-            download="resumeJulienMabecque.pdf"
+            href="/Julien Mabecque Resume.pdf" 
+            download="Julien Mabecque Resume.pdf"
           >
             <Reveal>
             My Resume
