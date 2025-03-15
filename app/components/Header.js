@@ -16,9 +16,9 @@ const Header = () => (
           <Reveal>
           <p className={styles.text}>
             I&rsquo;m a freshly graduated software engineer with a strong foundation in 
-            programming and a passion for project management. With a particular interest in the gaming industry, 
-            I&rsquo;m eager to apply my skills to create innovative and engaging experiences. Driven by curiosity and a thirst for knowledge, 
-            I&rsquo;m committed to continuously learning and growing as I embark on my career.<br /><br />
+            programming and a passion for project management. With a particular interest in software development, 
+            I&rsquo;m eager to apply my skills to create efficient and innovative solutions. Driven by curiosity and a strong desire to solve complex problems,  
+            I&rsquo;m committed to continuously learning and  improving as I embark on my career in the tech industry. My goal is to contribute to meaningful projects and help drive success within a dynamic and forward-thinking team. <br /><br />
           </p>
           </Reveal>
           <a 
