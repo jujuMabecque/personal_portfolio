@@ -27,7 +27,7 @@ const Header = () => (
             download="Julien Mabecque Resume.pdf"
           >
             <Reveal>
-            My Resume
+            Download my resume
             </Reveal>
           </a><br /><br />
         
