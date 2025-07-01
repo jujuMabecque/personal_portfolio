@@ -5,19 +5,27 @@
 :root {
   --background: rgb(255, 240, 210);
   --foreground: #171717;
+  color-scheme: light;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+
+* {
+  box-sizing: border-box;
 }
+
+
+html,
+body {
+  width: 100%;
+  height: 100%;
+  background: var(--bg);
+}
+
 
 body {
   color: var(--foreground);
   background: var(--background);
-  font-family: Arial, Helvetica, sans-serif;
+  font-family: 'Lora', serif;
 }
 
 @layer utilities {
@@ -30,12 +38,15 @@ body {
 .header {
   display: flex;
   align-items: center;
-  font-family: Arial, sans-serif; /* Change the font family */
   color: #ca0909; /* Change the text color */
 }
 
 .header img {
   margin-right: 10px; /* Add some spacing between the image and text */
+}
+
+.experience-container{
+  margin-top: 400px;
 }
 
 /* Styles for CardRowContainer */
@@ -76,4 +87,8 @@ body {
 .HeaderContainer{
   margin-top: 100px;
   margin-bottom: 150px;
+}
+
+.font-lora {
+  font-family: var(--font-lora);
 }

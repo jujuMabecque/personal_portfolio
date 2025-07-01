@@ -7,6 +7,8 @@ import ProjectsSection from "./components/ProjectsSection"
 import CardRow from "./components/CardRow"
 import Formation from "./components/Formation"
 import Contact from "./components/Contact"
+import Experience from "./components/ExperienceBar"
+import ExperienceBar from "./components/ExperienceBar";
 
 export default function Home() {
   return (
@@ -26,6 +28,10 @@ export default function Home() {
       <div className="ProjectSectionContainer">
         <ProjectTitle text="Projects" />
         <ProjectsSection />
+      </div>
+      
+      <div className="experience-container">
+        <ExperienceBar />
       </div>
 
       <div className="card-row-container">

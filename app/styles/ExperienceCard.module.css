@@ -1,0 +1,21 @@
+.cardContainer {
+  position: relative;
+  width: 100%;
+  max-width: 500px;
+  min-height: 120px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  overflow: hidden;
+  margin-bottom: 1rem;
+}
+
+.infoCard {
+  position: absolute;
+  background: #0c0c0c;
+  color: white;
+  padding: 1rem 1.5rem;
+  border-radius: 12px;
+  border: 2px solid rgb(39, 89, 45);
+  text-align: center;
+}

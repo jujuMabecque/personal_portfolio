@@ -105,7 +105,7 @@ const Project3 = () => {
           <p className={styles.cardDescription}>
             A brief view of some Unreal Engine projects I&rsquo;ve made
           </p>
-          <button className={styles.cardButton} onClick={handleOpenPopup}>Learn More</button>
+          <button className={styles.cardButton} onClick={handleOpenPopup}>See More</button>
         </div>
       </motion.div>
 

@@ -102,7 +102,7 @@ const Project4 = () => {
             Game Engine project made from scratch in C++ and using DirectX 11. Work still in progress.
           </p>
           <button className={styles.cardButton} onClick={handleOpenPopup}>
-            Learn More
+            See More
           </button>
         </div>
       </motion.div>

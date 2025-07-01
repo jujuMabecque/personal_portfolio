@@ -14,6 +14,15 @@ const CardRow = () => {
   const cardsData = [
     {
       title: 'Skills developed:',
+      hoverTitle: 'Software engineer',
+      hoverImageSrc: '/lusisLogo.png',
+      description: ['- Rigor', '- Sense of initiative', '- Research project specificities', '- Unreal Engine', '- Augmented reality environment'],
+      textTitle: 'LUSIS | May 2025 - Now  ',
+      textDescription:
+        'C++ Software Engineer working on internal microservice-based banking systems. Developing high-performance C++ components within a modular, service-oriented architecture for core banking operations. Focused on low-latency processing, scalability, and deep troubleshooting of distributed systems in a highly technical environment.',
+    },
+    {
+      title: 'Skills developed:',
       hoverTitle: 'Software engineer internship',
       hoverImageSrc: '/AltenLogo.png',
       description: ['- Rigor', '- Sense of initiative', '- Research project specificities', '- Unreal Engine', '- Augmented reality environment'],

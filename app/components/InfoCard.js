@@ -31,12 +31,19 @@ const InfoCard = ({ title, hoverTitle, description, hoverImageSrc }) => {
           <h3 className={styles.hoverTitle}>{hoverTitle}</h3>
           <div className={styles.hoverImageWrapper}>
             <Image
-              src={hoverImageSrc}
-              alt="Hover Description Image"
-              width={300}
-              height={100}
-              objectFit="contain"
-            />
+            src={hoverImageSrc}
+            alt="Hover Description Image"
+            width={750}
+            height={250}
+            style={{
+              objectFit: "contain",
+              height: "100px",
+              width: "auto",
+              display: "block",
+              marginLeft: "auto",
+              marginRight: "auto",
+            }}
+          />
           </div>
           <p className={styles.readMore}>Read more</p>
         </div>
