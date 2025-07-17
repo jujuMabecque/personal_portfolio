@@ -46,18 +46,9 @@ body {
 }
 
 .experience-container {
-  position: relative; /* nécessaire pour position absolute enfant */
-  width: 70%;
-  height: 600px; /* fixe */
-  overflow: hidden; /* cache le slide */
-  margin: 4rem auto;
-  background: rgb(39, 89, 45);
-  border: 2px solid rgb(39, 89, 45);
-  border-radius: 20px;
-  display: flex;
-  flex-direction: column;
-  justify-content: flex-end; /* ExperienceBar reste en bas */
-  padding: 1rem;
+
+  margin: 15rem auto;
+
 }
 
 
