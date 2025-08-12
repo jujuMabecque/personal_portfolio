@@ -45,7 +45,6 @@ const PopupContentProject3 = () => {
   };
 
   const tacheImages = [
-    { src: '/tache1.png', top: -4, left: 90, size: 100, rotation: 45, width: 1000, height: 1000 },
     { src: '/tache5.png', top: 72, left: 3, size: 35, rotation: 120, width: 1000, height: 1000 },
     { src: '/tache4.png', top: 58, left: 80, size: 68, rotation: 88, width: 1000, height: 1000 }
   ];
