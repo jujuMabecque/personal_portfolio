@@ -4,7 +4,6 @@ import Background from "./components/BackGround"
 import ScrollProgress from "./components/ScrollProgress"
 import ProjectTitle from "./components/ProjectTitle"
 import ProjectsSection from "./components/ProjectsSection"
-import CardRow from "./components/CardRow"
 import Formation from "./components/Formation"
 import Contact from "./components/Contact"
 import ExperienceBar from "./components/ExperienceBar";
@@ -33,9 +32,6 @@ export default function Home() {
         <ExperienceBar />
       </div>
 
-      <div className="card-row-container">
-        <CardRow />
-      </div>
 
       <div className="formation-container">
         <Formation />
